@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}CareerKojo — Your Career Path{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div class="hero-text">
+    <h1>Don't just choose a career.<br><em>Walk your path.</em></h1>
+    <p>One small step every day. One clear path for your career. No confusion, no fear — just the next step in front of you.</p>
+    <a class="btn" href="/assessment">Start My Path →</a>
+    <p class="micro">Free • No login needed • Made for undergraduate students</p>
+  </div>
+  <div class="path-card">
+    <h3>Your path today</h3>
+    <div class="step"><div class="num done">✓</div><div><strong>Take the assessment</strong><br><small>Your skills, interest and hours</small></div></div>
+    <div class="step"><div class="num done">✓</div><div><strong>See your best careers</strong><br><small>Ranked by your score</small></div></div>
+    <div class="step"><div class="num">3</div><div><strong>Learn what is missing</strong><br><small>Skill gaps, Low / Medium / High</small></div></div>
+    <div class="step"><div class="num">4</div><div><strong>Follow your roadmap</strong><br><small>Weeks to learn, at your pace</small></div></div>
+  </div>
+</div>
+
+<section id="paths">
+  <h2>Choose a path, not just a career</h2>
+  <div class="grid">
+    <div class="course">
+      <h3>📊 The Data Path</h3>
+      <p>Data Analyst, AI/ML Engineer and Business Analyst, step by step.</p>
+      <div class="bar"><div class="fill" style="width: 35%;"></div></div>
+      <p>35% complete • 15 careers to explore</p>
+      <a class="btn" href="/assessment">Continue Path</a>
+    </div>
+    <div class="course">
+      <h3>💻 The Tech Path</h3>
+      <p>Web, Backend, Mobile and Cloud, with daily practice.</p>
+      <div class="bar"><div class="fill" style="width: 20%;"></div></div>
+      <p>20% complete • 15 careers to explore</p>
+      <a class="btn" href="/assessment">Continue Path</a>
+    </div>
+    <div class="course">
+      <h3>🎨 The Design Path</h3>
+      <p>UI/UX Design and Game Development, with projects.</p>
+      <div class="bar"><div class="fill" style="width: 60%;"></div></div>
+      <p>60% complete • 15 careers to explore</p>
+      <a class="btn" href="/assessment">Continue Path</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Careers we help you explore ({{ careers|length }})</h2>
+  <p class="subtitle">Search a career, interest or skill.</p>
+  <input id="search" type="search" placeholder="Search careers, e.g. data, web, python">
+  <p id="empty" class="subtitle" hidden>No career matches your search. Try another word.</p>
+  <div class="grid">
+    {% for c in careers %}
+    <article data-search="{{ (c.name ~ ' ' ~ c.interest ~ ' ' ~ c.description ~ ' ' ~ c.skills.keys()|join(' '))|lower }}">
+      <h3>{{ c.name }}</h3>
+      <p>{{ c.description }}</p>
+      <p><strong>Interest:</strong> {{ c.interest }}</p>
+      <p>Skills needed:
+        {% for skill, level in c.skills.items() %}
+          {{ skill.replace('_', ' ').title() }} ({{ level }}/5){% if not loop.last %}, {% endif %}
+        {% endfor %}
+      </p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="win">
+  <div class="win">
+    <h2>Today's Small Win — 10 minutes</h2>
+    <p>Take the assessment today, find your top 3 careers, and learn 1 skill from the gap list. Small wins every day become big results.</p>
+    <a class="btn btn-light" href="/assessment">Do Today's Win</a>
+  </div>
+</section>
+
+<section>
+  <h2>Why this is different</h2>
+  <div class="grid">
+    <div class="course"><h3>One path, not 100 options</h3><p>You never feel lost. You always know the next step.</p></div>
+    <div class="course"><h3>Small steps, daily</h3><p>One assessment, one gap list, one roadmap. That is all.</p></div>
+    <div class="course"><h3>Your progress is visible</h3><p>Your score, your gaps and your weeks to learn — you can see yourself growing.</p></div>
+  </div>
+</section>
+
+{% endblock %}

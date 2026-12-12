@@ -1,0 +1,198 @@
+/* CareerKojo — Refined Frontend */
+/* Dark design: navy #0F172A, orange #F97316, background #F1F5F9 */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0;
+  color: #0F172A;
+  background: #F1F5F9;
+  line-height: 1.6;
+}
+a { color: inherit; }
+.wrap { width: min(1100px, 92%); margin: auto; }
+[hidden] { display: none !important; }
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: #0F172A;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.logo { font-size: 28px; font-weight: bold; color: white; text-decoration: none; }
+.logo span { color: #F97316; }
+.brand { font-size: 28px; font-weight: bold; color: white; text-decoration: none; }
+.brand span { color: #F97316; }
+nav a {
+  color: white;
+  margin-left: 22px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+}
+.pill { background: #F97316; color: white; padding: 10px 20px; border-radius: 30px; }
+
+/* Buttons */
+.btn, .button {
+  display: inline-block;
+  background: #F97316;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  margin-top: 15px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.btn:hover, .button:hover { background: #EA580C; }
+.btn-dark { background: #0F172A; }
+.btn-light { background: white; color: #0F172A; }
+
+/* Hero */
+.hero {
+  display: flex;
+  gap: 40px;
+  padding: 60px 40px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #0F172A;
+  color: white;
+}
+.hero-center { display: block; text-align: center; padding: 50px 40px 30px; }
+.hero-text { flex: 1; min-width: 300px; }
+.hero h1, .hero-text h1 { font-size: 52px; line-height: 1.1; margin: 0; color: white; }
+.hero h1 em, .hero-text h1 em { color: #F97316; font-style: normal; }
+.hero p, .hero-text p { font-family: Arial, sans-serif; font-size: 18px; color: #CBD5E1; }
+.micro { font-size: 14px !important; }
+
+/* Path card — colour fixed, so text is visible on white */
+.path-card {
+  flex: 1;
+  min-width: 300px;
+  background: white;
+  color: #0F172A;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.20);
+}
+.path-card h3 { margin-top: 0; font-family: Arial, sans-serif; color: #0F172A; }
+.step { display: flex; gap: 15px; margin: 18px 0; align-items: center; font-family: Arial, sans-serif; }
+.num {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #0F172A; color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; flex-shrink: 0;
+}
+.num.done { background: #F97316; }
+
+/* Sections */
+section, .section { padding: 50px 40px; max-width: 1100px; margin: auto; }
+section.narrow, .section.narrow { max-width: 800px; }
+section.medium { max-width: 900px; }
+main { padding: 0; }
+h2 { font-size: 34px; color: #0F172A; text-align: center; }
+h2.left { text-align: left; }
+.subtitle { text-align: center; font-family: Arial, sans-serif; color: #64748B; }
+.grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+.course, article {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  width: 300px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  font-family: Arial, sans-serif;
+}
+.course h3, article h3 { margin-top: 0; color: #0F172A; }
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  font-family: Arial, sans-serif;
+  margin: 20px 0;
+}
+.card h2, .card h3 { color: #0F172A; margin-top: 0; text-align: left; }
+.bar { background: #E2E8F0; height: 10px; border-radius: 10px; overflow: hidden; margin: 12px 0; }
+.fill { height: 100%; background: #F97316; }
+.win { background: #0F172A; color: white; border-radius: 24px; padding: 40px; text-align: center; }
+.win h2 { color: white; }
+.win p { font-family: Arial, sans-serif; color: #CBD5E1; }
+
+/* Forms */
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-top: 5px;
+  font-family: Arial, sans-serif;
+}
+input:focus, select:focus { outline: 2px solid #F97316; }
+label { font-weight: bold; display: block; margin: 15px 0; font-family: Arial, sans-serif; }
+#search { max-width: 420px; margin: 20px auto; display: block; }
+
+/* Result page */
+.result-top {
+  background: #0F172A;
+  color: white;
+  border-radius: 20px;
+  padding: 35px;
+  margin: 30px 0;
+  font-family: Arial, sans-serif;
+}
+.result-top strong { font-size: 28px; }
+.match {
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  background: white;
+  margin: 18px 0;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+.match > summary { padding: 25px; cursor: pointer; font-weight: bold; font-size: 18px; color: #0F172A; }
+.match summary b { float: right; color: #16A34A; }
+.match-body { padding: 0 28px 30px; }
+.gap { border-bottom: 1px solid #E2E8F0; padding: 14px 0; }
+meter { width: 100%; height: 14px; accent-color: #F97316; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #E2E8F0; padding: 8px; text-align: left; }
+th { background: #F1F5F9; }
+.score { color: #16A34A; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #94A3B8;
+  font-family: Arial, sans-serif;
+  background: #0F172A;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  header { padding: 16px 20px; }
+  nav a { margin-left: 12px; font-size: 14px; }
+  .hero { padding: 40px 20px; }
+  .hero h1, .hero-text h1 { font-size: 38px; }
+  section, .section { padding: 35px 20px; }
+  .course, article { width: 100%; }
+}
+
+/* Print — kept from the original style.css, for result page PDF */
+@media print {
+  header, footer, button, .button, .btn { display: none; }
+  .section, section { padding: 0; }
+  .match { break-inside: avoid; }
+  .match-body { display: block; }
+  .result-top { color: black; background: white; }
+  details:not([open]) { display: none; }
+}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}CareerKojo — Assessment{% endblock %}
+{% block content %}
+
+<div class="hero hero-center">
+  <h1>Your Career Assessment</h1>
+  <p>One small step every day. Fill this in honestly — it takes about 5 minutes.</p>
+</div>
+
+<section class="narrow">
+<form action="/recommend" method="post">
+  <div class="card">
+    <h2>About You</h2>
+    <label>Your Name
+      <input type="text" name="name" maxlength="120" required>
+    </label>
+    <label>Degree
+      <input type="text" name="degree" maxlength="120" required placeholder="e.g. B.Tech">
+    </label>
+    <label>Branch / Stream
+      <input type="text" name="branch" maxlength="120" required placeholder="e.g. Computer Science">
+    </label>
+    <label>Your Main Interest
+      <select name="interests" required>
+        <option value="">-- Choose one --</option>
+        {% for c in careers %}
+        <option value="{{ c.interest }}">{{ c.interest }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Hours you can study per week (1 to 80)
+      <input type="number" name="hours" min="1" max="80" value="8" required>
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>Your Skills (1 = Beginner, 5 = Strong)</h2>
+    {% for skill in skills %}
+    <label>{{ skill.replace('_', ' ').title() }}
+      <select name="{{ skill }}" required>
+        <option value="1">1 - Beginner</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5 - Strong</option>
+      </select>
+    </label>
+    {% endfor %}
+  </div>
+
+  <button class="btn" type="submit">Get My Career Recommendations →</button>
+</form>
+</section>
+
+{% endblock %}

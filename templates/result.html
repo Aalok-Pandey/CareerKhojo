@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}CareerKojo — Your Recommendations{% endblock %}
+{% block content %}
+
+<div class="hero hero-center">
+  <h1>Your Career Path</h1>
+  <p>{{ student.name }} — {{ student.degree }}, {{ student.branch }}<br>
+  Interest: {{ student.interests }} | Hours per week: {{ student.hours }}</p>
+</div>
+
+<section class="medium">
+  <div class="result-top">
+    <strong>Your top match: {{ recommendations[0].name }} — {{ recommendations[0].score }}%</strong>
+    <p>Ranked from best match to lowest match, based on your skills (85%) and your interest (15%).</p>
+    <button class="btn btn-light" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  {% for r in recommendations %}
+  <details class="match" {% if loop.index == 1 %}open{% endif %}>
+    <summary>{{ loop.index }}. {{ r.name }} <b>{{ r.score }}%</b></summary>
+    <div class="match-body">
+      <p>{{ r.description }}</p>
+      <meter min="0" max="100" value="{{ r.score }}">{{ r.score }}%</meter>
+
+      <p><strong>Why this fits you:</strong></p>
+      <ul>
+        {% for reason in r.reasons %}
+        <li>{{ reason }}</li>
+        {% endfor %}
+      </ul>
+
+      {% if r.gaps %}
+      <p><strong>Skills to improve:</strong></p>
+      <table>
+        <tr><th>Skill</th><th>Your Level</th><th>Required</th><th>Gap</th><th>Level</th></tr>
+        {% for g in r.gaps %}
+        <tr><td>{{ g.skill }}</td><td>{{ g.current }}/5</td><td>{{ g.required }}/5</td><td>{{ g.gap }}</td><td>{{ g.level }}</td></tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p><strong>Skills to improve:</strong> None — you already meet all the required levels.</p>
+      {% endif %}
+
+      <p><strong>Estimated time to learn:</strong> about {{ r.weeks }} week{% if r.weeks != 1 %}s{% endif %} at {{ student.hours }} hours per week.</p>
+    </div>
+  </details>
+  {% endfor %}
+
+  <p>
+    <a class="btn" href="/assessment">Take the Assessment Again</a>
+    <a class="btn btn-dark" href="/">Back to Home</a>
+  </p>
+</section>
+
+{% endblock %}

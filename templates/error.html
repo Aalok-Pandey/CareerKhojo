@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}CareerKojo — Something went wrong{% endblock %}
+{% block content %}
+
+<div class="hero hero-center">
+  <h1>Something went wrong</h1>
+  <p>Don't worry — your path is still there. Just check the form and try again.</p>
+</div>
+
+<section class="narrow">
+  <div class="card">
+    <h2>Please check these 4 things</h2>
+    <ul>
+      <li>Name, Degree, Branch and Interest are all filled in</li>
+      <li>Interest is one of the options given</li>
+      <li>Hours per week is between 1 and 80</li>
+      <li>Each skill is rated between 1 and 5</li>
+    </ul>
+    <p>
+      <a class="btn" href="/assessment">Go back to Assessment</a>
+      <a class="btn btn-dark" href="/">Back to Home</a>
+    </p>
+  </div>
+</section>
+
+{% endblock %}
