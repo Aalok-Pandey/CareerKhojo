@@ -1,4 +1,4 @@
-/* CareerKojo — Refined Frontend */
+/* CareerKhojo — Refined Frontend */
 /* Dark design: navy #0F172A, orange #F97316, background #F1F5F9 */
 
 * { box-sizing: border-box; }
@@ -195,4 +195,58 @@ footer {
   .match-body { display: block; }
   .result-top { color: black; background: white; }
   details:not([open]) { display: none; }
+}
+/* Reading and navigation */
+nav { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+nav a { margin:0; }
+nav a:hover, footer a:hover { text-decoration:underline; }
+.btn:not(.btn-dark), .pill, .num.done { color:#0f172a; }
+.btn-dark:hover { background:#334155; }
+.subtitle { color:#475569; }
+.path-card h2 { margin:0; font:700 22px Arial,sans-serif; text-align:left; }
+.hero-text,.path-card { min-width:min(100%,300px); }
+.hero-center p,.guide-head p { max-width:68ch; margin:16px auto; }
+.guide-head .wrap { max-width:820px; }
+.guide-head p { margin-left:0; }
+.guide,.intro { font:17px/1.7 Arial,sans-serif; }
+.guide h2 { font:700 30px/1.18 Georgia,serif; text-align:left; margin:40px 0 14px; }
+.guide > h2:first-child, .project h2 { margin-top:0; }
+.roadmap { padding-left:28px; }
+.roadmap li { margin:16px 0; padding-left:8px; }
+.roadmap li::marker,.eyebrow,.text-link { color:#a33b05; font-weight:bold; }
+.text-link { text-underline-offset:4px; }
+.eyebrow { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; margin:0 0 8px; }
+.project { padding:30px; border-top:5px solid #f97316; margin:35px 0; }
+.project p:last-child { margin-bottom:0; }
+.targets { padding:0; }
+.targets li { display:grid; grid-template-columns: minmax(0,1fr) 28% auto; align-items:center; gap:16px; padding:10px 0; border-bottom:1px solid #cbd5e1; }
+.targets span,.hero,.match summary { overflow-wrap:anywhere; }
+.table-wrap { overflow-x:auto; }
+.match summary b { color:#106337; float:none; }
+.btn { max-width:100%; white-space:normal; }
+article,.course { display:flex; flex-direction:column; }
+article .text-link,.course .text-link { margin-top:auto; }
+article p,.course p { margin-top:0; }
+#careers, #win, #win + section { padding-top:10px; }
+@media (max-width:760px) {
+  nav { gap:10px 16px; }
+  .pill { padding:7px 12px; }
+  .hero h1 { font-size:clamp(30px,8vw,38px); }
+  h2,.guide h2 { font-size:26px; line-height:1.2; }
+  .card,.win,.match-body,.result-top,.match > summary,.path-card { padding:18px; }
+  .guide { font-size:16px; }
+  .guide-head .wrap { width:100%; }
+  .match summary b { display:block; }
+  .targets li { gap:10px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print { .table-wrap { overflow:visible; } }
+.medium { overflow-wrap:anywhere; }
+.match-body table { overflow-wrap:normal; }
+@media print { section.medium { overflow-wrap:break-word; } }
+@media (max-width:760px) {
+  header { position:relative; }
+  nav { width:100%; justify-content:space-between; gap:8px; }
+  nav .pill { position:absolute; top:20px; right:20px; }
+  .hero { padding-top:28px; }
 }
