@@ -1,66 +1,57 @@
 {% extends 'base.html' %}
-{% block title %}CareerKojo — Your Career Path{% endblock %}
 {% block content %}
 
 <div class="hero">
   <div class="hero-text">
-    <h1>Don't just choose a career.<br><em>Walk your path.</em></h1>
-    <p>One small step every day. One clear path for your career. No confusion, no fear — just the next step in front of you.</p>
-    <a class="btn" href="/assessment">Start My Path →</a>
+    <h1>Which tech career<br><em>fits your skills?</em></h1>
+    <p>CareerKhojo helps college students compare {{ careers|length }} tech careers. Take a free assessment to see where your skills fit and what to practise next.</p>
+    <a class="btn" href="/assessment">Take the free assessment →</a>
     <p class="micro">Free • No login needed • Made for undergraduate students</p>
   </div>
   <div class="path-card">
-    <h3>Your path today</h3>
-    <div class="step"><div class="num done">✓</div><div><strong>Take the assessment</strong><br><small>Your skills, interest and hours</small></div></div>
-    <div class="step"><div class="num done">✓</div><div><strong>See your best careers</strong><br><small>Ranked by your score</small></div></div>
+    <h2>How it works</h2>
+    <div class="step"><div class="num done">1</div><div><strong>Take the assessment</strong><br><small>Your skills, interest and hours</small></div></div>
+    <div class="step"><div class="num done">2</div><div><strong>Compare your matches</strong><br><small>Ranked by your score</small></div></div>
     <div class="step"><div class="num">3</div><div><strong>Learn what is missing</strong><br><small>Skill gaps, Low / Medium / High</small></div></div>
-    <div class="step"><div class="num">4</div><div><strong>Follow your roadmap</strong><br><small>Weeks to learn, at your pace</small></div></div>
+    <div class="step"><div class="num">4</div><div><strong>Follow your roadmap</strong><br><small>Pick a beginner project to try</small></div></div>
   </div>
 </div>
 
 <section id="paths">
-  <h2>Choose a path, not just a career</h2>
+  <h2>What would you like to try?</h2>
   <div class="grid">
     <div class="course">
-      <h3>📊 The Data Path</h3>
-      <p>Data Analyst, AI/ML Engineer and Business Analyst, step by step.</p>
-      <div class="bar"><div class="fill" style="width: 35%;"></div></div>
-      <p>35% complete • 15 careers to explore</p>
-      <a class="btn" href="/assessment">Continue Path</a>
+      <h3>Work with data</h3>
+      <p>Find out why attendance went up while the average crowd got smaller.</p>
+      <a class="text-link" href="/careers/data-analyst">Data analyst project →</a>
     </div>
     <div class="course">
-      <h3>💻 The Tech Path</h3>
-      <p>Web, Backend, Mobile and Cloud, with daily practice.</p>
-      <div class="bar"><div class="fill" style="width: 20%;"></div></div>
-      <p>20% complete • 15 careers to explore</p>
-      <a class="btn" href="/assessment">Continue Path</a>
+      <h3>Build a website</h3>
+      <p>Help students find their next workshop on a busy festival timetable.</p>
+      <a class="text-link" href="/careers/web-developer">Web developer project →</a>
     </div>
     <div class="course">
-      <h3>🎨 The Design Path</h3>
-      <p>UI/UX Design and Game Development, with projects.</p>
-      <div class="bar"><div class="fill" style="width: 60%;"></div></div>
-      <p>60% complete • 15 careers to explore</p>
-      <a class="btn" href="/assessment">Continue Path</a>
+      <h3>Design an app</h3>
+      <p>Test whether a first-time visitor can find a classroom using your design.</p>
+      <a class="text-link" href="/careers/ui-ux-designer">UI/UX design project →</a>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>Careers we help you explore ({{ careers|length }})</h2>
-  <p class="subtitle">Search a career, interest or skill.</p>
-  <input id="search" type="search" placeholder="Search careers, e.g. data, web, python">
-  <p id="empty" class="subtitle" hidden>No career matches your search. Try another word.</p>
+<section id="careers">
+  <h2>Explore {{ careers|length }} tech career roadmaps</h2>
+  <label for="search" class="subtitle">Search by career, interest or skill</label>
+  <input id="search" type="search" placeholder="Try SQL, web or design">
+  <p id="empty" class="subtitle" hidden>No matches. Try a different skill or career.</p>
   <div class="grid">
     {% for c in careers %}
-    <article data-search="{{ (c.name ~ ' ' ~ c.interest ~ ' ' ~ c.description ~ ' ' ~ c.skills.keys()|join(' '))|lower }}">
+    <article data-search="{{ (c.name ~ ' ' ~ c.interest ~ ' ' ~ c.description ~ ' ' ~ c.skills.keys()|join(' ')|replace('_',' '))|lower }}">
       <h3>{{ c.name }}</h3>
       <p>{{ c.description }}</p>
-      <p><strong>Interest:</strong> {{ c.interest }}</p>
-      <p>Skills needed:
-        {% for skill, level in c.skills.items() %}
-          {{ skill.replace('_', ' ').title() }} ({{ level }}/5){% if not loop.last %}, {% endif %}
-        {% endfor %}
+      <p><strong>Practice targets</strong><br>
+        {% for skill, level in c.skills.items() %}{{ skill|skill_name }} ({{ level }}/5){% if not loop.last %}, {% endif %}{% endfor %}
       </p>
+      <a class="text-link" href="{{ url_for('guide', slug=c.slug) }}">{{ c.name }} roadmap →</a>
     </article>
     {% endfor %}
   </div>
@@ -68,19 +59,18 @@
 
 <section id="win">
   <div class="win">
-    <h2>Today's Small Win — 10 minutes</h2>
-    <p>Take the assessment today, find your top 3 careers, and learn 1 skill from the gap list. Small wins every day become big results.</p>
-    <a class="btn btn-light" href="/assessment">Do Today's Win</a>
+    <h2>Today's win in 10 minutes</h2>
+    <p>Take the assessment. Open your top two roadmaps and choose one project you would enjoy trying this week.</p>
+    <a class="btn btn-light" href="/assessment">Compare my options →</a>
   </div>
 </section>
 
-<section>
-  <h2>Why this is different</h2>
-  <div class="grid">
-    <div class="course"><h3>One path, not 100 options</h3><p>You never feel lost. You always know the next step.</p></div>
-    <div class="course"><h3>Small steps, daily</h3><p>One assessment, one gap list, one roadmap. That is all.</p></div>
-    <div class="course"><h3>Your progress is visible</h3><p>Your score, your gaps and your weeks to learn — you can see yourself growing.</p></div>
-  </div>
+<section class="narrow guide">
+  <h2>How are careers ranked?</h2>
+  <p>Your skills count for up to 85 points. A matching interest adds 15. Each role gives more weight to skills with higher targets. Once you reach a target, extra points in that skill cannot cover a gap elsewhere.</p>
+  <h2>How much time should I set aside?</h2>
+  <p>CareerKhojo estimates six hours of practice for each missing skill point. For example, three missing points at six hours a week gives you a three-week starting plan. Adjust it after trying the project.</p>
+  <h2>What if two careers score about the same?</h2>
+  <p>Try a small task from each guide. For example, analyse a club attendance sheet, then use the findings to propose a change. Which did you enjoy more, finding the pattern or making the decision?</p>
 </section>
-
 {% endblock %}

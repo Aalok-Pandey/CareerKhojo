@@ -3,16 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}CareerKhojo{% endblock %}</title>
+<title>{% block title %}{{ title }}{% endblock %}</title>
+{% if canonical %}
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:site_name" content="CareerKhojo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<script type="application/ld+json">{{ schema|tojson }}</script>
+{% else %}
+<meta name="robots" content="noindex">
+{% endif %}
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
 <header>
-  <a class="logo" href="/">Career<span>Koooojo</span></a>
+  <a class="logo" href="/">Career<span>Khojo</span></a>
   <nav>
     <a href="/">Home</a>
-    <a href="/assessment">Assessment</a>
+    <a href="/#careers">Careers</a>
     <a href="/#paths">Paths</a>
     <a href="/#win">Today's Win</a>
     <a href="/assessment" class="pill">Start Free</a>
@@ -25,9 +38,9 @@
 
 <footer>
   CareerKhojo — Walk your path, one step at a time.<br>
-  Made for undergraduate students who are confused about their career.
+  Free career guidance for undergraduate students.
 </footer>
 
-<script src="/static/script.js"></script>
+<script defer src="/static/script.js"></script>
 </body>
 </html>
