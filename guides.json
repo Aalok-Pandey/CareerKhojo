@@ -1,0 +1,227 @@
+{
+  "data-analyst": {
+    "role": "Data Analyst",
+    "description": "Learn how to start data analysis with spreadsheets, SQL and charts. Build a campus attendance dashboard and check your numbers against the sign-in list.",
+    "intro": "A club says attendance doubled this month. Did it run more events, or did each event draw a bigger crowd? A data analyst has to choose the right measure before drawing the chart.",
+    "steps": [
+      "Create a small spreadsheet with one row per check-in, using invented attendee IDs, event names and dates. Mark duplicate check-ins before removing them.",
+      "Use a SQL GROUP BY query to count distinct attendees at each event. Compare the total for each month with the average per event.",
+      "Plot both measures and give the chart a headline that states what changed. Add a note about any events with missing sign-in sheets."
+    ],
+    "project": "Did the coding club grow?",
+    "task": "Try two events with 20 visitors each in July and four with 18 each in August. Put the monthly totals and the per-event averages side by side, then write a two-sentence recommendation to the club.",
+    "check": "Your totals should rise from 40 to 72 visits while the average falls from 20 to 18. Explain why the data cannot tell you how many new members joined.",
+    "compare": "Would you prefer to decide which event to fund next? A business analyst turns the same evidence into a proposal.",
+    "related": "business-analyst"
+  },
+  "ai-ml-engineer": {
+    "role": "AI/ML Engineer",
+    "description": "Build your first machine learning project in Python. Predict cafeteria demand, compare a baseline with a model and find where predictions go wrong.",
+    "intro": "Suppose a campus kitchen needs to plan tomorrow’s lunch. An AI/ML engineer works out what information will be available at prediction time, then tests whether a model helps more than a simple rule.",
+    "steps": [
+      "Make a table of fictional daily meal counts with dates, weekdays and scheduled holidays. Plot the counts in Python to see how demand varies.",
+      "Set aside the last two weeks for testing. Start by predicting the count from the same weekday one week earlier.",
+      "Fit a simple regression on the earlier dates. Measure the average absolute difference between predictions and actual counts for both methods on the held-out days."
+    ],
+    "project": "Forecast lunch demand",
+    "task": "Show five dates with actual meals, the baseline and the model prediction. For the worst miss, explain what you would want to know before the kitchen places its order.",
+    "check": "Remove every input that becomes known only after lunch. If your baseline wins, report it and explain which method you would choose.",
+    "compare": "If explaining changes in demand interests you more than forecasting them, try the data analyst project.",
+    "related": "data-analyst"
+  },
+  "web-developer": {
+    "role": "Web Developer",
+    "description": "Start web development with HTML, CSS and JavaScript. Build a college event page with keyboard navigation, accessible filters and a mobile layout.",
+    "intro": "A classmate opens a festival schedule on a phone and needs to find the next workshop in seconds. A web developer makes the information readable, fast to reach and easy to interact with.",
+    "steps": [
+      "Write the schedule in HTML using headings, links and time elements. Make the full list readable before you add JavaScript.",
+      "Use CSS Grid to switch from one column on a phone to multiple columns on wider screens. Check long event names and enlarged text.",
+      "Add a JavaScript filter by event type. Include a clear button, an empty state and a visible count of matching events."
+    ],
+    "project": "A festival timetable that works on a phone",
+    "task": "Publish a demo with six invented events, including two that start at the same time. Give each event a permanent link that you can share directly.",
+    "check": "Find a workshop using only Tab and Enter, refresh its link and disable JavaScript. The event time and location should still be available.",
+    "compare": "If you want to store bookings and prevent overfilled workshops, try the backend developer project.",
+    "related": "backend-developer"
+  },
+  "backend-developer": {
+    "role": "Backend Developer",
+    "description": "Learn backend development with Python, SQL and HTTP. Design a booking API, handle repeated requests and test what happens when seats run out.",
+    "intro": "Two students click Reserve when a workshop has one seat left. The backend developer designs the rules that keep the booking record accurate even when requests arrive together.",
+    "steps": [
+      "Model workshops and bookings in SQLite. Give each booking a workshop ID and a fictional student ID. Enforce one reservation per student per workshop.",
+      "Create endpoints to list availability, reserve a seat and cancel. Document the request body, the successful response and the full-workshop response.",
+      "Use a database transaction for the availability check and write. Test the final seat with two independent clients."
+    ],
+    "project": "A workshop reservation API",
+    "task": "Build a local API for a three-seat workshop. Include a script that fills the workshop, attempts a fourth booking, cancels one and tries again.",
+    "check": "The confirmed count must stay between zero and three. A repeated booking by the same student should never consume an extra place.",
+    "compare": "If you enjoyed choosing constraints and checking how records change, explore database administration next.",
+    "related": "database-administrator"
+  },
+  "cybersecurity-analyst": {
+    "role": "Cybersecurity Analyst",
+    "description": "Explore defensive cybersecurity with a beginner project using fictional account activity. Learn to organise evidence and write a clear incident summary.",
+    "intro": "A help desk receives a report that a student lost access to a shared folder. A cybersecurity analyst separates confirmed facts from assumptions and tells the team what still needs checking.",
+    "steps": [
+      "Draw a simple permission table for the owner, editors and readers of a fictional club folder. Describe what each role needs to do.",
+      "Create a fictional timeline of membership changes, permission updates and support messages. Arrange the events in one time zone.",
+      "Write a short incident note with the affected folder, the observed change, the remaining uncertainty and the person who can confirm it."
+    ],
+    "project": "Review a fictional club handover",
+    "task": "Invent a case where a new secretary cannot edit the club calendar after a committee change. Compare the intended roles with the recorded ones and suggest a review for the folder owner.",
+    "check": "A reader should be able to trace each conclusion to a specific entry. Distinguish an ordinary administrative mistake from an unexplained change.",
+    "compare": "If you prefer drawing connections between devices and tracing service interruptions, look at network engineering.",
+    "related": "network-engineer"
+  },
+  "software-developer": {
+    "role": "Software Developer",
+    "description": "Practise programming, data structures and debugging with a student project. Build a library waiting list and test the rules for returns and cancellations.",
+    "intro": "When a library book comes back, who gets it next? A software developer translates the librarian’s rules into code and checks what happens when a reader cancels or joins twice.",
+    "steps": [
+      "Write down three operations for a waiting list. Add a reader, cancel a request and offer the next available copy.",
+      "Implement a queue in Java or Python. Pair it with a set of active IDs if you want to check duplicate requests efficiently.",
+      "Separate input handling from queue logic. Write tests for an empty queue, repeated IDs and a cancellation in the middle."
+    ],
+    "project": "Build a library waiting list",
+    "task": "Start with readers A, B and C. Let B leave, let D join and return two copies. Record who receives each copy and who remains on the list.",
+    "check": "A and C should receive the books, with D still waiting. Explain how your design preserves the order when a request is cancelled.",
+    "compare": "If you enjoyed inventing edge cases and reproducing errors, try software testing.",
+    "related": "software-test-engineer"
+  },
+  "cloud-engineer": {
+    "role": "Cloud Engineer",
+    "description": "Plan a small cloud service without paying for infrastructure. Compare static hosting and server workloads, draw a request path and plan a recovery test.",
+    "intro": "A college website gets most of its visits just before applications close. A cloud engineer chooses which parts can be served as files and which need a running service.",
+    "steps": [
+      "Run a small website locally and follow a request from a browser to the server. Identify the HTML, CSS and dynamic responses.",
+      "Sketch a static site for public information and an application for form submissions. Mark which data must survive a restart.",
+      "Compare two scenarios on paper, a quiet week and a busy deadline. List assumptions about traffic, storage and how long each service runs."
+    ],
+    "project": "Plan an admissions website",
+    "task": "Make a one-page architecture diagram and a local demo with a public course list and a mock application form. Write down what visitors see when the form service is offline.",
+    "check": "Stop the local form service. The course list should stay readable and the form must avoid displaying a false confirmation.",
+    "compare": "If you would like to automate the process of releasing changes to this service, explore DevOps.",
+    "related": "devops-engineer"
+  },
+  "devops-engineer": {
+    "role": "DevOps Engineer",
+    "description": "Practise Git, Linux and automation by building a local release pipeline. Test a change, package a version and demonstrate a rollback.",
+    "intro": "A team publishes a timetable on Friday and discovers that a link is broken. A DevOps engineer helps the team check changes before release and restore a working version when needed.",
+    "steps": [
+      "Track a local timetable website with Git. Give the first working version a tag and describe the steps you use to publish it.",
+      "Automate the local build and tests. Check that each event has a date and that internal links point to files that exist.",
+      "Package successful builds in separate versioned folders. Practise switching the demo back to the last working folder."
+    ],
+    "project": "A repeatable timetable release",
+    "task": "Record one successful build and one failed build with a missing page. Capture the exact check that stopped the second release and show the version still being served.",
+    "check": "A classmate should be able to run the same command from a clean checkout and get the same files. Document how to restore the previous build.",
+    "compare": "If choosing where the site should run appeals to you more than release automation, compare cloud engineering.",
+    "related": "cloud-engineer"
+  },
+  "ui-ux-designer": {
+    "role": "UI/UX Designer",
+    "description": "Learn UI and UX design through a campus map project. Practise user research, wireframes, prototyping and usability testing with a first-time visitor.",
+    "intro": "A new student knows a room number but has never seen the campus. A UI/UX designer observes where the student gets stuck and tests a clearer route through the interface.",
+    "steps": [
+      "Choose one task, such as finding room B204 from the main gate. Ask a volunteer what information they would look for first.",
+      "Sketch two paper layouts, one starting with a map and the other with a building list. Include a way to correct a mistyped room number.",
+      "Turn one layout into a clickable prototype. Ask a volunteer to try it without hints and note where they hesitate."
+    ],
+    "project": "Design a room finder",
+    "task": "Show the search screen, a room result and an unknown-room state. Add a text route for someone who cannot use the map. Use a fictional campus and anonymous observations.",
+    "check": "Show one design change prompted by a test and repeat the task. Describe what improved and what remains uncertain after such a small test.",
+    "compare": "If you want to build the working interface in a browser, the web developer guide is a useful next step.",
+    "related": "web-developer"
+  },
+  "mobile-app-developer": {
+    "role": "Mobile App Developer",
+    "description": "Start mobile app development with an offline study planner. Learn screen state, local storage, data validation and testing across restarts.",
+    "intro": "A student records a study session on a bus, loses signal and closes the app. A mobile developer makes sure the entry is still there when the student opens it again.",
+    "steps": [
+      "Build a list screen and an entry screen in a framework you know. Start with subject, date and minutes studied.",
+      "Store sessions locally with a unique ID. Check how the app behaves when the user rotates the device or leaves mid-entry.",
+      "Add a weekly total and an edit action. Use fixed sample dates to test the boundary between two weeks."
+    ],
+    "project": "An offline study tracker",
+    "task": "Record 25 minutes of maths and 35 minutes of programming. Close the app, reopen it without a connection and edit the first session to 15 minutes.",
+    "check": "The total should change from 60 to 50 minutes with exactly two entries. Include a screen recording of the restart in your portfolio.",
+    "compare": "If deciding which screen should appear first was your favourite part, try the UI/UX design project.",
+    "related": "ui-ux-designer"
+  },
+  "game-developer": {
+    "role": "Game Developer",
+    "description": "Explore game development with an original tile puzzle. Practise game loops, movement rules, level design and playtesting with a simple prototype.",
+    "intro": "A puzzle can follow every rule and still feel confusing. A game developer works on the code that updates the board and the feedback that helps a player understand each move.",
+    "steps": [
+      "Draw a five-by-five grid on paper. Give the player a start tile, three energy cells to collect and an exit.",
+      "Represent the board as a two-dimensional array. Handle one move at a time and prevent the player from moving through a wall.",
+      "Add a move counter, a reset action and a clear signal when the exit opens. Watch someone try a level before you explain it."
+    ],
+    "project": "Build a three-level energy puzzle",
+    "task": "Design a first level that teaches movement, a second that introduces a blocked route and a third with two possible solutions. Record the shortest route you found for each.",
+    "check": "Revisiting an empty cell must never increase the score. Restarting a level should restore all three cells and reset the move count.",
+    "compare": "If you enjoyed modelling the grid and testing movement rules, try a software development project with queues.",
+    "related": "software-developer"
+  },
+  "database-administrator": {
+    "role": "Database Administrator",
+    "description": "Learn database administration with a local SQLite project. Design a lending register, enforce data integrity and check a restored backup.",
+    "intro": "A camera club has six cameras and twenty members. A database administrator helps keep the lending history consistent and makes sure a copy of the records can be recovered.",
+    "steps": [
+      "Create equipment, members and loans tables in a local SQLite database. Use fictional IDs, enable foreign key checks and define how you record a return.",
+      "Write a query for overdue loans and compare its query plan before and after adding an index. Record the result even if the small table shows little difference.",
+      "Make a backup of the sample database and restore it to a separate file. Compare loan counts and the list of items still on loan."
+    ],
+    "project": "A recoverable equipment register",
+    "task": "Enter six cameras, loan out two and return one. Export a short inventory report, then run the same report against your restored copy.",
+    "check": "Both reports should show five cameras available. Check that a loan referencing a missing camera is rejected.",
+    "compare": "If you want to build a service that accepts reservations against the register, explore backend development.",
+    "related": "backend-developer"
+  },
+  "business-analyst": {
+    "role": "Business Analyst",
+    "description": "Try business analysis with a student canteen case study. Define a decision, compare alternatives in a spreadsheet and write acceptance criteria.",
+    "intro": "A canteen manager asks for an ordering app to shorten lunch queues. A business analyst first works out where the delay occurs and how the team will know whether a change helped.",
+    "steps": [
+      "Map the journey from joining the queue to collecting lunch. Identify what the student, cashier and kitchen each need.",
+      "Make a small fictional dataset with arrival, payment and collection times. Compare the two waiting periods in a spreadsheet.",
+      "Compare changing the menu display with introducing advance orders. State an expected benefit, a cost and a measurable test for each."
+    ],
+    "project": "Shorten the lunch queue",
+    "task": "Write a one-page proposal for a trial. If payment takes two minutes and collection takes twelve, explain where you would focus first and what evidence might change your mind.",
+    "check": "Define a success measure that includes the entire wait. Faster payment alone could just move the queue into the collection area.",
+    "compare": "If exploring the waiting-time data is your favourite part, compare the data analyst roadmap.",
+    "related": "data-analyst"
+  },
+  "software-test-engineer": {
+    "role": "Software Test Engineer",
+    "description": "Practise manual and automated software testing with a study-hours form. Write boundary cases, report a reproducible defect and add a regression test.",
+    "intro": "A form accepts between one and eighty study hours each week. A software test engineer asks what should happen at both limits, between them and just outside them.",
+    "steps": [
+      "Write a requirement for a whole number of hours from 1 to 80. Decide what the user should see when the field is empty.",
+      "Build a small local form and test 0, 1, 2, 79, 80, 81, a decimal and a blank. Record expected and actual results separately.",
+      "Automate the checks at both boundaries. When you find a mismatch, write the shortest sequence of steps that reproduces it."
+    ],
+    "project": "A test report for a study planner",
+    "task": "Use a sample condition that accidentally rejects 80. Write a bug report, correct the local condition and keep the failed example in your automated suite.",
+    "check": "Show the test failing before the correction and passing afterwards. Confirm that 81 still fails validation.",
+    "compare": "If you enjoyed designing the underlying rules, try implementing a waiting list as a software developer.",
+    "related": "software-developer"
+  },
+  "network-engineer": {
+    "role": "Network Engineer",
+    "description": "Explore network engineering with a simulated computer lab. Draw a network diagram, document addresses and practise troubleshooting a connection.",
+    "intro": "A lab computer can reach a shared printer but cannot open a course page by name. A network engineer breaks the journey into smaller checks and records which part still works.",
+    "steps": [
+      "Draw a fictional lab with two computers, a switch, a router and a local course server. Label what each device does.",
+      "Build the diagram in an offline simulator. Assign unique local addresses and write down which name belongs to the course server.",
+      "Compare a working example with one that has a mistyped server name. Record what happens when you use the correct name and when you use the simulated address."
+    ],
+    "project": "Document a simulated lab outage",
+    "task": "Create a diagram, an address table and a short troubleshooting log. Give a classmate the symptom and ask which observation would narrow the cause.",
+    "check": "Show that the printer can remain available while the course name fails. Restore the correct name and record the successful result in the simulator.",
+    "compare": "If you would like to plan where the course service should run, try the cloud engineering guide.",
+    "related": "cloud-engineer"
+  }
+}
