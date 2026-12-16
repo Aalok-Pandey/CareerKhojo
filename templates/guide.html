@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero guide-head">
+  <div class="wrap">
+    <p class="micro"><a href="/">Home</a> / {{ career.name }}</p>
+    <h1>{{ career.name }} <em>roadmap</em></h1>
+    <p>{{ guide.intro }}</p>
+  </div>
+</div>
+<section class="medium guide">
+  <h2>What to learn first</h2>
+  <ol class="roadmap">
+    {% for step in guide.steps %}<li>{{ step }}</li>{% endfor %}
+  </ol>
+  <div class="card project">
+    <p class="eyebrow">Beginner project</p>
+    <h2>{{ guide.project }}</h2>
+    <p>{{ guide.task }}</p>
+    <h3>How to check your work</h3>
+    <p>{{ guide.check }}</p>
+  </div>
+  <h2>Skills for this role</h2>
+  <p>These are the practice targets CareerKhojo uses to compare your self-ratings. Employers may look for different skills or levels.</p>
+  <ul class="targets">
+    {% for skill, level in career.skills.items() %}
+    <li><span>{{ skill|skill_name }}</span><meter aria-label="{{ skill|skill_name }} target" min="0" max="5" value="{{ level }}"></meter><strong>{{ level }}/5</strong></li>
+    {% endfor %}
+  </ul>
+  <a class="btn" href="/assessment">Check my skill gaps →</a>
+  <h2>Compare a related career</h2>
+  <p>{{ guide.compare }}</p>
+  <a class="text-link" href="{{ url_for('guide', slug=guide.related) }}">{{ related.role }} roadmap →</a>
+  <p><a href="/#careers">Browse all careers</a></p>
+</section>
+{% endblock %}
